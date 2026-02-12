@@ -1,0 +1,121 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: burlywood;
+  color: white;
+}
+
+/* IMAGE SLIDER */
+.slider-container {
+  overflow: hidden;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.slider-track {
+  display: flex;
+  gap: 20px;
+  animation: slide 15s linear infinite;
+}
+
+.slider-track img {
+  width: 250px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* CATEGORY CARDS */
+.category-section {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 20px 0;
+}
+
+.category-card {
+  width: 180px;
+  height: 120px;
+  border-radius: 15px;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+}
+
+.veg {
+  background: #c8f7c5;
+}
+
+.nonveg {
+  background: #ffcccc;
+}
+
+/* FOOD MENU */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* CART */
+.cart {
+  padding: 15px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.cart-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.qty {
+  display: flex;
+  gap: 10px;
+}
+
+.remove {
+  background: red;
+  color: white;
+}
+
+
+
+

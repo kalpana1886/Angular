@@ -1,0 +1,45 @@
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #14cae6, #cd0d87);
+}
+
+.auth-card {
+  background: white;
+  padding: 30px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #c3c31d;
+  border: none;
+  color: rgb(24, 24, 24);
+  cursor: pointer;
+}
+
+button:disabled {
+  background: rgb(200, 199, 199);
+}
+
+.radio {
+  display: flex;
+  justify-content: space-around;
+}
+
+span {
+  color: rgba(242, 10, 157, 0.86);
+  cursor: pointer;
+}
+

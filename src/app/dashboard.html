@@ -1,0 +1,85 @@
+
+<div class="header">
+  <h2>🍔 Food Delivery Dashboard</h2>
+  <button (click)="logout()">Logout</button>
+</div>
+
+<!-- MOVING IMAGE SLIDER -->
+<div class="slider-container">
+  <div class="slider-track">
+
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+    <img src="https://i.imgur.com/eTmWoAN.jpg">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSad7UvYeKr4eql2U3lGcPoY8aRgHYS4kUKnQ&s">
+    <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e">
+
+    <!-- Duplicate for smooth loop -->
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+    <img src="https://i.imgur.com/eTmWoAN.jpg">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSad7UvYeKr4eql2U3lGcPoY8aRgHYS4kUKnQ&s">
+    <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e">
+
+  </div>
+</div>
+
+<!-- CATEGORY CARDS -->
+<div class="category-section">
+
+  <div class="category-card veg" (click)="selectCategory('veg')">
+    🥦
+    <h3>Veg</h3>
+  </div>
+
+  <div class="category-card nonveg" (click)="selectCategory('nonveg')">
+    🍗
+    <h3>Non-Veg</h3>
+  </div>
+
+</div>
+
+<!-- FOOD ITEMS DISPLAY -->
+<div *ngIf="selectedCategory" class="menu">
+
+  <h2>
+    {{ selectedCategory === 'veg' ? '🥦 Veg Items' : '🍗 Non-Veg Items' }}
+  </h2>
+
+  <div class="card" *ngFor="let food of filteredMenu">
+    <img [src]="food.img">
+    <h3>{{ food.name }}</h3>
+    <p>₹{{ food.price }}</p>
+    <button (click)="addToCart(food)">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- CART -->
+<h2 class="cart-title">🛒 Your Cart</h2>
+
+<div class="cart" *ngIf="cart.length > 0">
+  <div class="cart-item" *ngFor="let c of cart; index as i">
+    <img [src]="c.img">
+    <div>
+      <h4>{{ c.name }}</h4>
+      <p>₹{{ c.price }}</p>
+      <div class="qty">
+        <button (click)="decreaseQty(i)">−</button>
+        <span>{{ c.qty }}</span>
+        <button (click)="increaseQty(i)">+</button>
+      </div>
+    </div>
+    <button class="remove" (click)="remove(i)">Remove</button>
+  </div>
+
+  <h3>Total: ₹{{ getTotal() }}</h3>
+</div>
+
+<p *ngIf="cart.length === 0">Cart is empty</p>
+
+
+
+
+
+
+
+
